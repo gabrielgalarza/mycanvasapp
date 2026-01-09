@@ -1,0 +1,418 @@
+Issue Type,Summary,Description,Priority,Story Points,Labels,Epic Link,Component,Acceptance Criteria
+Epic,Database Setup & Schema Design,Complete Prisma schema with User, Note, Share, and other essential models with proper relationships.,Highest,5,"epic-mvp, database, backend",,Database,"- Create User model with email, name, password hash, timestamps
+- Create Note model with title, content, authorId, timestamps
+- Create Share model for note sharing with permissions
+- Set up proper relationships and foreign keys
+- Add indexes for performance
+- Create initial migration"
+Story,Design Prisma Schema,Create all database models and relationships,Highest,3,"database, backend",Database Setup & Schema Design,Database,"- Create User model with email, name, password hash, timestamps
+- Create Note model with title, content, authorId, timestamps
+- Create Share model for note sharing with permissions (read/write)
+- Create Session model for NextAuth.js
+- Set up proper relationships and foreign keys
+- Add indexes for performance (email, noteId, userId)
+- Create initial migration"
+Story,Database Configuration,Configure SQLite for development and PostgreSQL for production,Highest,2,"database, backend",Database Setup & Schema Design,Database,"- Configure SQLite for development
+- Configure PostgreSQL for production
+- Set up environment variables for database URLs
+- Test database connection
+- Generate Prisma client"
+Epic,User Authentication & Authorization,Complete authentication system with NextAuth.js, user registration, login, and secure note sharing permissions.,Highest,8,"epic-mvp, auth, backend, frontend",,Authentication,"- NextAuth.js configured and working
+- User registration with validation
+- Login/logout functionality
+- Protected routes implemented
+- Session management working"
+Story,NextAuth.js Setup,Install and configure NextAuth.js for authentication,Highest,3,"auth, backend",User Authentication & Authorization,Authentication,"- Install and configure NextAuth.js
+- Set up credentials provider
+- Configure session strategy (JWT)
+- Create API route for authentication
+- Set up environment variables (NEXTAUTH_SECRET, NEXTAUTH_URL)
+- Test login/logout flow"
+Story,User Registration,Implement user registration with validation,Highest,3,"auth, backend, frontend",User Authentication & Authorization,Authentication,"- Create registration API endpoint
+- Implement password hashing (bcrypt)
+- Add email validation
+- Create registration form UI
+- Add error handling and validation messages
+- Test registration flow"
+Story,Protected Routes & Middleware,Implement route protection and authentication middleware,Highest,2,"auth, frontend, backend",User Authentication & Authorization,Authentication,"- Create authentication middleware
+- Protect dashboard routes
+- Implement redirect for unauthenticated users
+- Add user session context provider
+- Test route protection"
+Epic,Note Creation & Management,CRUD operations for notes - create, read, update, delete notes with proper database persistence.,Highest,8,"epic-mvp, backend, frontend, editor",,Notes,"- Users can create new notes
+- Users can view their notes list
+- Users can edit notes
+- Users can delete notes
+- All operations persist to database"
+Story,Note CRUD API,Create all API endpoints for note operations,Highest,5,"backend, database",Note Creation & Management,API,"- Create POST /api/notes endpoint (create note)
+- Create GET /api/notes endpoint (list user's notes)
+- Create GET /api/notes/[id] endpoint (get single note)
+- Create PUT /api/notes/[id] endpoint (update note)
+- Create DELETE /api/notes/[id] endpoint (delete note)
+- Add authorization checks (users can only access their notes)
+- Add input validation
+- Add error handling"
+Story,Note List UI,Create UI for displaying and managing notes,Highest,3,"frontend",Note Creation & Management,UI,"- Create notes list page
+- Display note title, preview, last modified date
+- Add ""Create New Note"" button
+- Add delete note functionality
+- Add loading and error states
+- Make it responsive"
+Epic,Basic Text Editor with Formatting,Implement text color changes, bold, italic, underline, and basic formatting in Lexical editor.,Highest,13,"epic-mvp, editor, frontend",,Editor,"- Lexical editor integrated
+- Basic formatting toolbar working
+- Text colors can be changed
+- Bold, italic, underline working
+- Auto-save implemented
+- Editor styled and polished"
+Story,Lexical Editor Setup,Set up basic Lexical editor component,Highest,3,"editor, frontend",Basic Text Editor with Formatting,Editor,"- Install Lexical and required packages
+- Create basic editor component
+- Set up editor state management
+- Integrate with note save functionality
+- Test basic text input"
+Story,Basic Formatting Toolbar,Create formatting toolbar with basic options,Highest,5,"editor, frontend",Basic Text Editor with Formatting,Editor,"- Add bold formatting button
+- Add italic formatting button
+- Add underline formatting button
+- Add text color picker
+- Create formatting toolbar UI
+- Test all formatting options"
+Story,Editor Save Integration,Implement auto-save and manual save functionality,Highest,3,"editor, frontend, backend",Basic Text Editor with Formatting,Editor,"- Implement auto-save (debounced)
+- Add manual save button
+- Show save status indicator
+- Handle save errors gracefully
+- Test save functionality"
+Story,Editor UI Polish,Style and polish the editor interface,Highest,2,"editor, frontend",Basic Text Editor with Formatting,Editor,"- Style editor to match design system
+- Add proper spacing and padding
+- Ensure editor is responsive
+- Add focus states and transitions"
+Epic,Note Sharing & Permissions,Allow users to share notes with specific users or make them public, with read/write permission controls.,Highest,8,"epic-mvp, collaboration, backend, frontend",,Sharing,"- Users can share notes with other users
+- Read/write permissions can be set
+- Shared notes appear in collaborator's list
+- Users can remove shares
+- Authorization checks working"
+Story,Sharing API,Create API endpoints for note sharing,Highest,5,"backend, database, collaboration",Note Sharing & Permissions,API,"- Create POST /api/notes/[id]/share endpoint
+- Create GET /api/notes/[id]/shares endpoint (list shares)
+- Create DELETE /api/notes/[id]/share/[userId] endpoint
+- Support read-only and read-write permissions
+- Add authorization (only note owner can share)
+- Update note access checks to include shared notes"
+Story,Sharing UI,Create user interface for sharing notes,Highest,3,"frontend, collaboration",Note Sharing & Permissions,UI,"- Add ""Share"" button to note editor
+- Create share modal/dialog
+- Add user search/selection
+- Add permission selector (read/write)
+- Display list of users with access
+- Add remove share functionality"
+Epic,Real-time Collaboration,Implement real-time collaboration showing who's currently viewing/editing notes with live cursors and presence indicators.,Highest,21,"epic-mvp, realtime, collaboration, backend, frontend",,Collaboration,"- Real-time text synchronization working
+- Multiple users can edit simultaneously
+- Presence indicators show active users
+- Live cursors display for each user
+- Conflict resolution implemented
+- No data loss during concurrent edits"
+Story,Socket.io Server Setup,Set up Socket.io server for real-time communication,Highest,5,"backend, realtime",Real-time Collaboration,Backend,"- Install Socket.io server
+- Create Socket.io server endpoint
+- Set up authentication for socket connections
+- Create room management (one room per note)
+- Handle connection/disconnection events
+- Test basic socket connection"
+Story,Real-time Text Sync,Implement real-time text synchronization with conflict resolution,Highest,8,"backend, frontend, realtime, editor",Real-time Collaboration,Editor,"- Implement operational transform or CRDT for conflict resolution
+- Send text changes to server on edit
+- Broadcast changes to all connected clients
+- Apply remote changes to local editor
+- Handle concurrent edits without conflicts
+- Test with multiple users editing simultaneously"
+Story,Presence Indicators,Show which users are currently viewing/editing notes,Highest,5,"frontend, realtime, collaboration",Real-time Collaboration,UI,"- Show list of users currently viewing note
+- Display user avatars/names
+- Update presence in real-time (join/leave)
+- Style presence indicator UI
+- Test presence updates"
+Story,Live Cursors,Display live cursors for each user in real-time,Highest,3,"frontend, realtime, collaboration",Real-time Collaboration,UI,"- Track cursor position for each user
+- Send cursor position updates to server
+- Display colored cursors for other users
+- Show user name/avatar on cursor
+- Test cursor synchronization"
+Epic,Note Organization,Allow users to organize notes into folders and add tags for better categorization and discovery.,High,13,"epic-enhancement, backend, frontend, database",,Organization,"- Users can create folders
+- Users can organize notes into folders
+- Users can add tags to notes
+- Users can filter by folder and tag
+- Folder hierarchy supported"
+Story,Folders Database Schema,Create database schema for folders,High,3,"database, backend",Note Organization,Database,"- Create Folder model in Prisma schema
+- Add folderId to Note model
+- Support nested folders (parentId)
+- Create migration
+- Add folder CRUD API endpoints"
+Story,Folders UI,Create user interface for folder management,High,5,"frontend",Note Organization,UI,"- Create folder sidebar/navigation
+- Add create folder functionality
+- Add move note to folder functionality
+- Display folder hierarchy
+- Add folder rename/delete"
+Story,Tags System,Implement tagging system for notes,High,5,"database, backend, frontend",Note Organization,Features,"- Create Tag model and NoteTag junction table
+- Add tag CRUD API endpoints
+- Create tag input UI (autocomplete)
+- Display tags on notes
+- Add filter by tag functionality"
+Epic,Search Functionality,Full-text search across notes with filters (by tag, folder, date, author).,High,8,"epic-enhancement, backend, frontend",,Search,"- Full-text search working
+- Search by title and content
+- Filter by tags, folders, date, author
+- Search results ranked and highlighted
+- Keyboard shortcut (Cmd/Ctrl+K) working"
+Story,Search API,Implement search API with full-text search,High,5,"backend, database",Search Functionality,API,"- Create GET /api/search endpoint
+- Implement full-text search (PostgreSQL tsvector or similar)
+- Support search by title, content, tags
+- Add filters (date range, author, folder)
+- Return ranked results
+- Add pagination"
+Story,Search UI,Create search user interface,High,3,"frontend",Search Functionality,UI,"- Create search bar component
+- Display search results with highlights
+- Add search filters UI
+- Show ""no results"" state
+- Add keyboard shortcuts (Cmd/Ctrl + K)"
+Epic,Export Notes,Allow users to export their notes in multiple formats for backup or sharing outside the platform.,Medium,8,"epic-enhancement, backend, frontend",,Export,"- Export to PDF working
+- Export to Markdown working
+- Export to plain text working
+- Formatting preserved in exports
+- File download triggered correctly"
+Story,Export API,Create API endpoints for note export,Medium,5,"backend",Export Notes,API,"- Create GET /api/notes/[id]/export endpoint
+- Support PDF export (using library like pdfkit or puppeteer)
+- Support Markdown export
+- Support plain text export
+- Handle formatting preservation
+- Add error handling"
+Story,Export UI,Create user interface for exporting notes,Medium,3,"frontend",Export Notes,UI,"- Add ""Export"" button to note editor
+- Create export format selector
+- Show export progress/loading
+- Trigger file download
+- Test all export formats"
+Epic,Version History,Track note versions, allow users to view history and restore previous versions. Implement robust undo/redo.,High,13,"epic-enhancement, backend, frontend, database",,Versioning,"- Version snapshots created automatically
+- Users can view version history
+- Users can restore previous versions
+- Version comparison available
+- Robust undo/redo implemented"
+Story,Version Storage,Implement version storage system,High,5,"database, backend",Version History,Database,"- Create NoteVersion model
+- Implement version snapshots (on save or time interval)
+- Create version API endpoints
+- Add version comparison logic
+- Set up version retention policy"
+Story,Version History UI,Create user interface for version history,High,5,"frontend",Version History,UI,"- Create version history sidebar/panel
+- Display list of versions with timestamps
+- Show version preview
+- Add ""Restore Version"" functionality
+- Add version comparison view"
+Story,Enhanced Undo/Redo,Implement robust undo/redo functionality,High,3,"editor, frontend",Version History,Editor,"- Implement robust undo/redo in Lexical
+- Add undo/redo keyboard shortcuts
+- Show undo/redo state in UI
+- Test undo/redo with real-time sync"
+Epic,Advanced Formatting Options,Add headings, lists, links, images, code blocks, and other rich text formatting options.,Medium,13,"epic-enhancement, editor, frontend",,Editor,"- Headings (H1, H2, H3) supported
+- Ordered and unordered lists working
+- Links can be inserted and edited
+- Blockquotes supported
+- Code blocks supported
+- Images can be uploaded and inserted"
+Story,Rich Text Formatting,Add advanced formatting options to editor,Medium,8,"editor, frontend",Advanced Formatting Options,Editor,"- Add heading support (H1, H2, H3)
+- Add ordered and unordered lists
+- Add link insertion/editing
+- Add blockquote support
+- Add code block support
+- Update formatting toolbar"
+Story,Media Support,Add image upload and insertion functionality,Medium,5,"editor, frontend, backend",Advanced Formatting Options,Editor,"- Add image upload functionality
+- Create image storage (local or cloud)
+- Add image insertion in editor
+- Support image resizing
+- Add alt text support"
+Epic,Templates System,Pre-built note templates for common use cases (meeting notes, todo lists, project plans, etc.).,Medium,8,"epic-enhancement, backend, frontend",,Templates,"- Default templates available
+- Users can create notes from templates
+- Users can save notes as templates
+- Template gallery displays templates
+- Template preview available"
+Story,Templates API,Create API for template management,Medium,3,"backend, database",Templates System,API,"- Create Template model
+- Add template CRUD API endpoints
+- Create default templates (meeting notes, todo, project plan)
+- Support user-created templates"
+Story,Templates UI,Create user interface for templates,Medium,5,"frontend",Templates System,UI,"- Create template gallery
+- Add ""Create from Template"" option
+- Show template preview
+- Allow users to save notes as templates
+- Add template management page"
+Epic,Real-time Comments & Annotations,Allow users to add comments and annotations to specific parts of notes for discussion.,Medium,13,"epic-enhancement, collaboration, realtime, backend, frontend",,Comments,"- Users can add comments to notes
+- Comments appear in real-time
+- Threaded comments (replies) supported
+- Comments linked to text selections
+- Comment notifications available"
+Story,Comments API,Create API for comment management,Medium,5,"backend, database",Real-time Comments & Annotations,API,"- Create Comment model
+- Add comment CRUD API endpoints
+- Support threaded comments (replies)
+- Add comment reactions (optional)
+- Integrate with real-time sync"
+Story,Comments UI,Create user interface for comments,Medium,8,"frontend, realtime, collaboration",Real-time Comments & Annotations,UI,"- Create comment sidebar/panel
+- Add comment insertion at text selection
+- Display comments with author and timestamp
+- Support comment editing/deletion
+- Show real-time comment updates
+- Add comment notifications"
+Epic,Mobile Responsive Design,Ensure the editor and all features work seamlessly on mobile devices and tablets.,Medium,8,"epic-enhancement, frontend, mobile",,Mobile,"- Editor works on mobile devices
+- Toolbar optimized for touch
+- Mobile navigation menu added
+- Touch interactions optimized
+- Tested on various screen sizes"
+Story,Responsive Layout,Make editor and UI responsive for mobile devices,Medium,5,"frontend, mobile",Mobile Responsive Design,UI,"- Make editor responsive (mobile, tablet, desktop)
+- Optimize toolbar for touch devices
+- Add mobile navigation menu
+- Test on various screen sizes
+- Fix mobile-specific UI issues"
+Story,Touch Interactions,Optimize interactions for touch devices,Medium,3,"frontend, mobile, editor",Mobile Responsive Design,UI,"- Optimize editor for touch input
+- Add swipe gestures where appropriate
+- Test on real mobile devices
+- Ensure proper touch target sizes"
+Epic,Dark Mode / Theme Customization,Implement dark mode and allow users to customize theme colors.,Low,5,"epic-future, frontend",,Theming,"- Dark mode available
+- Theme toggle working
+- Theme preference persisted
+- System preference detection
+- Custom theme colors supported"
+Story,Dark Mode Implementation,Implement dark mode theme,Low,3,"frontend",Dark Mode / Theme Customization,UI,"- Create dark mode color palette
+- Implement theme toggle
+- Persist theme preference
+- Support system preference detection
+- Test all UI components in dark mode"
+Story,Theme Customization,Allow users to customize theme colors,Low,2,"frontend",Dark Mode / Theme Customization,UI,"- Allow users to customize theme colors
+- Create theme settings page
+- Save theme preferences
+- Preview theme changes"
+Epic,Keyboard Shortcuts,Comprehensive keyboard shortcuts for common actions (save, format, navigate, etc.).,Low,3,"epic-future, frontend, editor",,Editor,"- Save shortcut (Cmd/Ctrl+S) working
+- New note shortcut (Cmd/Ctrl+N) working
+- Search shortcut (Cmd/Ctrl+K) working
+- Formatting shortcuts working
+- Shortcuts help modal available"
+Story,Shortcut System,Implement keyboard shortcut handler,Low,3,"frontend, editor",Keyboard Shortcuts,Editor,"- Implement keyboard shortcut handler
+- Add shortcuts for: save (Cmd/Ctrl+S), new note (Cmd/Ctrl+N), search (Cmd/Ctrl+K)
+- Add formatting shortcuts (bold, italic, etc.)
+- Create shortcuts help modal
+- Allow custom shortcut configuration"
+Epic,Note Analytics & Insights,Show statistics like word count, last edited, most active collaborators, etc.,Low,8,"epic-future, backend, frontend",,Analytics,"- Word count displayed
+- Character count displayed
+- Last edited timestamp shown
+- Collaboration metrics available
+- Analytics dashboard created"
+Story,Analytics Tracking,Implement analytics data collection,Low,5,"backend, database",Note Analytics & Insights,Backend,"- Track note statistics (word count, character count)
+- Track edit frequency
+- Track collaboration metrics
+- Store analytics data"
+Story,Analytics UI,Create analytics dashboard,Low,3,"frontend",Note Analytics & Insights,UI,"- Create analytics dashboard
+- Display note statistics
+- Show collaboration insights
+- Add charts/visualizations"
+Epic,Webhooks & API Access,Provide REST API and webhooks for third-party integrations.,Low,13,"epic-future, backend",,API,"- REST API available
+- API authentication (API keys) implemented
+- API documentation created
+- Webhooks supported
+- Rate limiting implemented"
+Story,REST API,Design and implement comprehensive REST API,Low,8,"backend",Webhooks & API Access,API,"- Design REST API structure
+- Implement API authentication (API keys)
+- Create comprehensive API documentation
+- Add rate limiting
+- Test all API endpoints"
+Story,Webhooks,Implement webhook subscription system,Low,5,"backend",Webhooks & API Access,API,"- Create webhook subscription system
+- Support webhook events (note created, updated, shared)
+- Add webhook retry logic
+- Create webhook management UI
+- Test webhook delivery"
+Epic,Offline Mode & Sync,Allow users to edit notes offline and sync when connection is restored.,Low,21,"epic-future, frontend, backend",,Offline,"- Service worker configured
+- Offline storage (IndexedDB) implemented
+- Changes queued when offline
+- Auto-sync when online
+- Conflict resolution working"
+Story,Service Worker Setup,Set up service worker for offline support,Low,5,"frontend",Offline Mode & Sync,Frontend,"- Set up service worker
+- Cache static assets
+- Implement offline detection
+- Show offline indicator"
+Story,Offline Storage,Implement offline storage and sync,Low,8,"frontend, backend",Offline Mode & Sync,Frontend,"- Implement IndexedDB for offline storage
+- Queue edits when offline
+- Sync changes when online
+- Handle conflict resolution"
+Story,Offline UI,Create UI for offline mode,Low,8,"frontend",Offline Mode & Sync,UI,"- Create offline mode UI
+- Show sync status
+- Display queued changes
+- Handle sync errors gracefully"
+Epic,Collaborative Drawing & Sketches,Add drawing canvas functionality for sketches and diagrams within notes.,Low,21,"epic-future, editor, realtime, frontend",,Drawing,"- Drawing canvas integrated
+- Drawing tools available (pen, shapes, colors)
+- Drawings saved to notes
+- Real-time drawing sync working
+- Collaborative drawing tested"
+Story,Canvas Integration,Integrate drawing canvas into editor,Low,8,"editor, frontend",Collaborative Drawing & Sketches,Editor,"- Integrate drawing canvas library
+- Add canvas to editor
+- Implement drawing tools (pen, shapes, colors)
+- Save drawings to note"
+Story,Real-time Drawing Sync,Implement real-time synchronization for drawings,Low,13,"realtime, backend, frontend",Collaborative Drawing & Sketches,Collaboration,"- Sync drawing strokes in real-time
+- Handle concurrent drawing
+- Optimize drawing data transfer
+- Test collaborative drawing"
+Epic,Voice Notes & Transcription,Allow users to record voice notes and automatically transcribe them to text.,Low,21,"epic-future, frontend, backend",,Voice,"- Audio recording working
+- Audio files stored
+- Transcription API integrated
+- Transcriptions inserted into notes
+- Transcription settings available"
+Story,Audio Recording,Implement audio recording functionality,Low,8,"frontend",Voice Notes & Transcription,Features,"- Implement audio recording in browser
+- Create recording UI
+- Store audio files
+- Play recorded audio"
+Story,Transcription,Implement audio transcription,Low,13,"backend, frontend",Voice Notes & Transcription,Backend,"- Integrate transcription API (e.g., OpenAI Whisper, Google Speech-to-Text)
+- Transcribe audio to text
+- Insert transcription into note
+- Handle transcription errors
+- Add transcription settings"
+Epic,Note Linking & Wiki-style Connections,Allow users to create links between notes, building a knowledge graph.,Low,8,"epic-future, editor, frontend, backend",,Linking,"- Note link syntax ([[note title]]) working
+- Links parsed and displayed
+- Backlinks shown
+- Knowledge graph visualization available
+- Navigation through linked notes working"
+Story,Link System,Implement note linking system,Low,5,"editor, frontend, backend",Note Linking & Wiki-style Connections,Editor,"- Implement note link syntax ([[note title]])
+- Parse links in editor
+- Create link API endpoints
+- Display linked notes"
+Story,Knowledge Graph,Create knowledge graph visualization,Low,3,"frontend",Note Linking & Wiki-style Connections,UI,"- Visualize note connections
+- Create graph view UI
+- Show backlinks
+- Navigate through linked notes"
+Epic,Email Notifications,Notify users when notes are shared with them or when collaborators make changes.,Low,8,"epic-future, backend",,Notifications,"- Email service integrated
+- Share notifications sent
+- Collaboration notifications sent
+- Email preferences configurable
+- Unsubscribe functionality available"
+Story,Email Service Integration,Integrate email service and send notifications,Low,5,"backend",Email Notifications,Backend,"- Integrate email service (SendGrid, Resend, etc.)
+- Create email templates
+- Send share notifications
+- Send collaboration notifications
+- Add email preferences"
+Story,Notification Settings,Create notification settings UI,Low,3,"frontend, backend",Email Notifications,UI,"- Create notification settings page
+- Allow users to configure notification types
+- Add unsubscribe functionality
+- Test email delivery"
+Epic,Mobile App (React Native),Native mobile app for iOS and Android using React Native.,Low,34,"epic-future, mobile",,Mobile,"- React Native app built
+- iOS and Android builds working
+- Core features implemented
+- Native features added
+- App tested on both platforms"
+Story,React Native Setup,Set up React Native project,Low,8,"mobile",Mobile App (React Native),Mobile,"- Set up React Native project
+- Configure iOS and Android builds
+- Set up navigation
+- Configure API client"
+Story,Core Features,Implement core app features,Low,13,"mobile",Mobile App (React Native),Mobile,"- Implement authentication
+- Create note list view
+- Create note editor
+- Add offline support
+- Test on iOS and Android"
+Story,Native Features,Add native mobile features,Low,13,"mobile",Mobile App (React Native),Mobile,"- Add push notifications
+- Implement native sharing
+- Add camera integration
+- Optimize for mobile performance"
+Epic,AI-Powered Features,AI features like auto-summarization, writing suggestions, and smart templates.,Low,21,"epic-future, backend, frontend",,AI,"- AI API integrated
+- Auto-summarization working
+- Writing suggestions available
+- Smart template generation working
+- AI features UI created"
+Story,AI Integration,Integrate AI API service,Low,8,"backend",AI-Powered Features,Backend,"- Integrate AI API (OpenAI, Anthropic, etc.)
+- Create AI service layer
+- Add API key management
+- Implement rate limiting"
+Story,AI Features,Implement AI-powered features,Low,13,"frontend, backend",AI-Powered Features,Features,"- Add auto-summarization feature
+- Add writing suggestions
+- Add smart template generation
+- Create AI features UI
+- Test AI responses"

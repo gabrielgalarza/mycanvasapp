@@ -1,0 +1,31 @@
+# Adobe-Centric Project Rules
+
+## Design Principles
+- Follow Adobe Design System (Spectrum) patterns and components
+- Maintain consistent spacing, typography, and color usage per Spectrum guidelines
+- Ensure accessibility (WCAG 2.1 AA minimum) for all UI components
+- Support dark mode and high contrast themes
+- Design for cross-platform consistency (web, desktop, mobile)
+
+## Engineering Standards
+- Use TypeScript for type safety; avoid `any` types
+- Follow Adobe's code style guidelines (ESLint/Prettier configs)
+- Implement proper error boundaries and graceful degradation
+- Optimize for performance: lazy loading, code splitting, memoization
+- Write unit tests for critical paths; integration tests for user flows
+- Document public APIs and complex logic
+
+## QA & Testing
+- All features require test coverage before merge
+- Test across browsers (Chrome, Firefox, Safari, Edge)
+- Verify responsive design on multiple screen sizes
+- Validate accessibility with automated tools (axe, Lighthouse)
+- Test with keyboard navigation and screen readers
+- Performance budgets: <3s initial load, <100ms interaction response
+
+## Adobe-Specific Considerations
+- Support Creative Cloud integration where applicable
+- Follow Adobe's security and privacy standards
+- Use Adobe's design tokens for theming
+- Consider multi-tenant and enterprise deployment scenarios
+- Maintain backward compatibility for existing integrations

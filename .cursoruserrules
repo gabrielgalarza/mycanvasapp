@@ -1,0 +1,21 @@
+# Adobe-Centric User Rules
+
+## Product Design
+- Prioritize user experience consistency with Adobe ecosystem
+- Design with extensibility in mind for future features
+- Consider power users and beginners in UI/UX decisions
+- Maintain visual hierarchy and information architecture clarity
+
+## Engineering
+- Prefer composition over inheritance
+- Keep components small, focused, and reusable
+- Use semantic HTML and ARIA attributes appropriately
+- Implement proper loading states and error handling
+- Follow React/Next.js best practices and patterns
+
+## QA
+- Test edge cases and error scenarios thoroughly
+- Verify cross-browser and cross-device compatibility
+- Validate data integrity and state management
+- Check for memory leaks and performance regressions
+- Ensure proper cleanup of resources and event listeners

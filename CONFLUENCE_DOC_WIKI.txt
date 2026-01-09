@@ -1,0 +1,116 @@
+h1. Best Canvas Ever - Feature Documentation
+
+----
+
+h2. Overview
+
+*Best Canvas Ever* is a simple, fast notes application designed for non-designers and fast movers. It provides a canvas-like editing experience where users can create, edit, and style notes with ease. Think of it as a lightweight, user-friendly alternative to complex design tools.
+
+----
+
+h2. What It Does
+
+Best Canvas Ever allows users to:
+
+* *Create and Edit Notes*: Write and edit text in a clean, distraction-free canvas interface
+* *Style Text*: Change text colors using an intuitive color picker with preset options
+* *Auto-Save*: Notes are automatically saved to your browser's local storage
+* *Simple Sharing*: Share notes via URL (coming soon)
+
+----
+
+h2. Key Features
+
+h3. 1. Rich Text Editor
+
+* ContentEditable-based editor for natural text editing
+* Focus on simplicity - no complex formatting options to overwhelm users
+* Clean, minimal interface
+
+h3. 2. Color Picker
+
+* *Preset Colors*: Quick access to 8 common colors (black, red, green, blue, yellow, magenta, cyan, orange)
+* *Custom Color Picker*: Full color spectrum selector for precise color choices
+* *Apply Color*: One-click color application to selected text
+
+h3. 3. Auto-Save
+
+* Notes automatically save to browser localStorage
+* No save button needed - your work is always preserved
+* Notes persist between browser sessions
+
+h3. 4. Clear Functionality
+
+* One-click clear button to start fresh
+* Removes all content and clears saved data
+
+----
+
+h2. How to Use
+
+h3. Getting Started
+
+# *Open the Application*
+#* Navigate to the Best Canvas Ever homepage
+#* You'll see a clean editor interface with a toolbar at the top
+
+# *Start Writing*
+#* Click in the editor area and start typing
+#* Your text is automatically saved as you type
+
+h3. Changing Text Colors
+
+# *Select Text*
+#* Highlight the text you want to color
+
+# *Choose a Color*
+#* Click on a preset color button, OR
+#* Use the color picker to select a custom color
+
+# *Apply the Color*
+#* Click the "Apply Color" button
+#* Your selected text will change to the chosen color
+
+h3. Clearing Your Note
+
+* Click the "Clear" button in the toolbar
+* This will remove all content and start you with a fresh canvas
+
+----
+
+h2. Technical Details
+
+h3. Storage
+
+* Notes are stored in browser localStorage
+* Data persists locally on your device
+* No account or login required
+
+h3. Browser Compatibility
+
+* Works in all modern browsers
+* Requires JavaScript enabled
+* Best experience in Chrome, Firefox, Safari, or Edge
+
+----
+
+h2. Future Enhancements (Planned)
+
+* Multiple notes management
+* Share notes via unique URLs
+* Export notes (PDF, Markdown)
+* Real-time collaboration
+* Note organization (folders, tags)
+* Search functionality
+* Version history
+
+----
+
+h2. Support
+
+For questions or issues, please contact the development team.
+
+----
+
+*Version*: MVP 0.1.0  
+*Last Updated*: January 2025

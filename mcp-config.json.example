@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "Atlassian": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-atlassian"
+      ],
+      "env": {
+        "ATLASSIAN_EMAIL": "your-email@example.com",
+        "ATLASSIAN_API_TOKEN": "your-api-token-here",
+        "ATLASSIAN_INSTANCE_URL": "https://your-instance.atlassian.net",
+        "ATLASSIAN_SCOPES": "read:confluence-content.all write:confluence-content.all read:confluence-space.summary read:jira-work write:jira-work"
+      }
+    }
+  }
+}
